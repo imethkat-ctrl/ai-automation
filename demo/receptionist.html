@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI Receptionist Demo – Imeth AI Automation</title>
-<meta name="description" content="Interactive demo of an AI receptionist for local businesses. Fictional businesses, runs entirely in your browser.">
+<title>Automatic Receptionist Demo | Imeth Automation</title>
+<meta name="description" content="Interactive demo of an automatic receptionist for local businesses. Fictional businesses, runs entirely in your browser.">
 <style>
 :root{--accent:#0e7490;--accent-dark:#155e75;--accent-soft:#ecfeff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--card:#fff;--radius:16px}
 *{box-sizing:border-box}
@@ -126,7 +126,7 @@ button{font:inherit;cursor:pointer}
       <div class="intro" id="intro"></div>
       <div><h2>Details captured live</h2><ul class="checklist" id="checklist"></ul></div>
       <div><h2>Email to the owner</h2><div id="emailBox"><div class="empty">Finish a booking in the chat and the owner's email appears here.</div></div></div>
-      <div><h2>How a real one connects</h2><div class="stack"><span>🧠 LLM for natural replies</span><span>📅 Google Calendar</span><span>💬 SMS confirmations</span><span>✉️ Email to owner</span><span>🌐 Website chat widget</span></div></div>
+      <div><h2>How a real one connects</h2><div class="stack"><span>🧠 Automatic natural-language replies</span><span>📅 Google Calendar</span><span>💬 SMS confirmations</span><span>✉️ Email to owner</span><span>🌐 Website chat widget</span></div></div>
       <div class="cta" id="cta"></div>
     </div>
   </aside>
@@ -134,15 +134,15 @@ button{font:inherit;cursor:pointer}
 
 <script>
 /* =========================================================================
-   AI RECEPTIONIST DEMO — single file, no network calls, no API keys.
+   AUTOMATIC RECEPTIONIST DEMO: single file, no network calls, no API keys.
    Rule-based conversation engine + per-business CONFIG objects.
    To make a new variant: copy one block in VARIANTS and edit it.
    ========================================================================= */
 
 /* ---- Your details (shown in the footer card). Leave contactUrl '' to hide the link. ---- */
 const BUILDER = {
-  name: 'Imeth AI Automation',
-  line: 'Quiet AI front-desk setup for small businesses · Melbourne',
+  name: 'Imeth Automation',
+  line: 'Quiet front-desk setup for small businesses · Melbourne',
   contactUrl: '',            // (empty = no link published) e.g. 'mailto:you@example.com' or 'https://calendly.com/you'
   contactLabel: 'Get in touch'
 };
@@ -498,7 +498,7 @@ function buildEmail() {
   const subject = V.subject(S.f);
   const rows = V.fields.filter(x => S.f[x.key] !== undefined && S.f[x.key] !== '').map(x => `<tr><td>${esc(x.label)}</td><td><b>${esc(String(S.f[x.key]))}</b></td></tr>`).join('');
   const html = `<div class="email">
-    <div class="eh"><span>From</span>${esc(V.bot)} · AI receptionist<br><span>To</span>${esc(V.ownerEmail)}<br><span>Subject</span><b>${esc(subject)}</b></div>
+    <div class="eh"><span>From</span>${esc(V.bot)} · automatic receptionist<br><span>To</span>${esc(V.ownerEmail)}<br><span>Subject</span><b>${esc(subject)}</b></div>
     <div class="eb">Hi ${esc(V.ownerName)}, a new ${V.kind === 'job' ? 'job enquiry' : V.kind === 'order' ? 'catering enquiry' : 'booking request'} just came in via the website chat${flags.length ? ' <span class="flag urgent">' + esc(flags.join(' · ')) + '</span>' : ''}.
     <table>${rows}</table>
     ${note ? `<div style="background:#fef3c7;border-radius:8px;padding:8px 10px;margin:6px 0">⚠️ ${esc(note)}</div>` : ''}
@@ -773,9 +773,9 @@ function loadVariant(id) {
   V = VARIANTS[id]; V.id = id;
   const r = document.documentElement.style;
   r.setProperty('--accent', V.accent); r.setProperty('--accent-dark', V.accentDark); r.setProperty('--accent-soft', V.accentSoft);
-  document.title = `Demo: ${V.name} – AI receptionist`;
+  document.title = `Demo: ${V.name} | automatic receptionist`;
   $('banner').innerHTML = `<b>DEMO: ${esc(V.name)} is a fictional business.</b> Nothing is sent or stored. It all runs in your browser.`;
-  $('avatar').textContent = V.emoji; $('bizName').textContent = V.name + ' (demo)'; $('botLine').textContent = `${V.bot} · AI receptionist · online`;
+  $('avatar').textContent = V.emoji; $('bizName').textContent = V.name + ' (demo)'; $('botLine').textContent = `${V.bot} · automatic receptionist · online`;
   $('intro').innerHTML = `<b>What you're looking at:</b> a virtual receptionist that answers customers instantly, 24/7, collects the details, and emails the owner a tidy summary. Try asking about prices, hours or service area, then book something in.`;
   $('cta').innerHTML = `<b>Want one for your business?</b><br>Built by ${esc(BUILDER.name)}. ${esc(BUILDER.line)}.<br>I'm offering a <b>free 7-day pilot</b> to the first few local businesses. If it helps, an honest review is welcome.` +
     (BUILDER.contactUrl ? `<br><a href="${esc(BUILDER.contactUrl)}">${esc(BUILDER.contactLabel)} →</a>` : '');
